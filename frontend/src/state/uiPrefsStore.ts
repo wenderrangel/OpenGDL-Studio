@@ -6,7 +6,7 @@ import { persist } from 'zustand/middleware'
  * deliberately separate from workbenchStore (project domain state) and
  * config.toml (backend has no locale concept). See i18n 实现计划 §三.2.
  */
-export type Locale = 'zh' | 'en'
+export type Locale = 'zh' | 'en' | 'pt-BR'
 
 interface UiPrefsState {
   locale: Locale
