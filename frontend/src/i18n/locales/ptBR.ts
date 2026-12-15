@@ -18,7 +18,7 @@ export const ptBR: Record<LocaleKey, string> = {
   'topMenu.status.params': 'Params', // [pt-BR] opção escolhida: manter "Params" (abreviação técnica de parameter)
   'topMenu.status.stable': 'Estável',
   'topMenu.status.savedAt': 'Salvo {time}',
-  'topMenu.status.modelTitle': 'AI model atual · clique para trocar', // [pt-BR] "model" mantido em inglês conforme glossário
+  'topMenu.status.modelTitle': 'Modelo de AI atual · clique para trocar',
 
   // SettingsModal header
   'settings.header.title': 'Configurações',
@@ -45,11 +45,11 @@ export const ptBR: Record<LocaleKey, string> = {
   'settings.section.plugins': 'Plugins de modelagem & ferramentas',
   'settings.plugins.summary': 'Gerencie pacotes de métodos de modelagem e inspecione as ferramentas disponíveis',
   'settings.plugins.intro': 'Os pacotes fornecem métodos declarados, dados de domínio e referências a verificações registradas. Os scripts dos pacotes nunca são executados quando instalados ou visualizados.',
-  'settings.plugins.noProject': 'Nenhum project está aberto. Você pode instalar e editar plugins pessoais; a adoção e a habilitação exigem um project HSF.',
+  'settings.plugins.noProject': 'Nenhum projeto está aberto. Você pode instalar e editar plugins pessoais; a adoção e a habilitação exigem um projeto HSF.',
   'settings.plugins.title': 'Plugins de modelagem',
   'settings.plugins.filter': 'Filtrar por nome ou tipo de componente',
   'settings.plugins.noMatches': 'Nenhum plugin correspondente.',
-  'settings.plugins.viewDiff': 'Ver diferença em relação ao vínculo do project', // [pt-BR] "binding" traduzido como "vínculo" (vínculo de versão do project)
+  'settings.plugins.viewDiff': 'Ver diferença em relação ao vínculo do projeto', // [pt-BR] "binding" traduzido como "vínculo" (vínculo de versão do projeto)
   'settings.plugins.editDomainData': 'Editar dados de domínio',
   'settings.plugins.domainData': 'Manifest de domínio (campos de observação, tipos de tarefa, requisitos)', // [pt-BR] "manifest" mantido (termo técnico de pacote)
   'settings.plugins.manifestValidation': 'O manifest é validado antes de salvar. Campos desconhecidos e verificações não registradas são rejeitados.',
@@ -59,29 +59,29 @@ export const ptBR: Record<LocaleKey, string> = {
   'settings.plugins.loadError': 'Não foi possível carregar os plugins de modelagem.',
   'settings.plugins.saved': 'Salvo.',
   'settings.plugins.actionFailed': 'A ação falhou.',
-  'settings.plugins.enabled': 'Habilitado neste project',
-  'settings.plugins.disabled': 'Desabilitado neste project',
-  'settings.plugins.notAdopted': 'Não adotado neste project',
+  'settings.plugins.enabled': 'Habilitado neste projeto',
+  'settings.plugins.disabled': 'Desabilitado neste projeto',
+  'settings.plugins.notAdopted': 'Não adotado neste projeto',
   'settings.plugins.capabilities': 'Capacidades',
-  'settings.plugins.pinned': 'Vínculo do project',
+  'settings.plugins.pinned': 'Vínculo do projeto',
   'settings.plugins.intents': 'Tipos de tarefa',
-  'settings.plugins.updateAvailable': 'Uma versão mais recente está disponível; este project permanece vinculado à versão atual.',
+  'settings.plugins.updateAvailable': 'Uma versão mais recente está disponível; este projeto permanece vinculado à versão atual.',
   'settings.plugins.duplicateId': 'Já existe outro pacote com este ID; confirme sua origem antes da adoção.',
   'settings.plugins.makeCopy': 'Criar cópia pessoal',
   'settings.plugins.copyCreated': 'Cópia pessoal criada.',
-  'settings.plugins.adopt': 'Adotar no project',
-  'settings.plugins.adopted': 'A versão atual está vinculada ao project.',
+  'settings.plugins.adopt': 'Adotar no projeto',
+  'settings.plugins.adopted': 'A versão atual está vinculada ao projeto.',
   'settings.plugins.enable': 'Habilitar', // [pt-BR] enable/enablement traduzidos como habilitar/habilitação (consistente no lote)
   'settings.plugins.edit': 'Editar cópia',
   'settings.plugins.versions': 'Versões',
   'settings.plugins.restore': 'Restaurar versão',
-  'settings.plugins.restored': 'Versão pessoal restaurada; o vínculo do project permanece inalterado.',
+  'settings.plugins.restored': 'Versão pessoal restaurada; o vínculo do projeto permanece inalterado.',
   'settings.plugins.methodology': 'Método de modelagem',
   'settings.plugins.saveVersion': 'Salvar como nova versão',
-  'settings.plugins.versionSaved': 'Nova versão salva; o vínculo do project permanece inalterado.',
+  'settings.plugins.versionSaved': 'Nova versão salva; o vínculo do projeto permanece inalterado.',
   'settings.plugins.cancel': 'Cancelar edição',
   'settings.plugins.saveSelection': 'Salvar habilitação',
-  'settings.plugins.importPath': 'Diretório local do pacote de domínio ou Markdown file path', // [pt-BR] "file path" mantido em inglês conforme glossário
+  'settings.plugins.importPath': 'Diretório local do pacote de domínio ou caminho de arquivo Markdown',
   'settings.plugins.install': 'Instalar na biblioteca pessoal',
   'settings.plugins.installed': 'Plugin instalado na biblioteca pessoal.',
   'settings.plugins.toolsTitle': 'Ferramentas de execução',
@@ -92,7 +92,7 @@ export const ptBR: Record<LocaleKey, string> = {
   // SettingsModal section summaries
   'settings.summary.compilerLp': 'LP',
   'settings.summary.compilerMock': 'Mock', // [pt-BR] "Mock" mantido (termo técnico da lista)
-  'settings.summary.aiNoModel': 'Sem model',
+  'settings.summary.aiNoModel': 'Sem modelo',
   'settings.summary.workspaceRecentCount': '{count} recentes',
   'settings.summary.gitNotInitialized': 'Não inicializado',
   'settings.summary.gitEnabled': 'Habilitado',
@@ -105,15 +105,15 @@ export const ptBR: Record<LocaleKey, string> = {
   'settings.summary.knowledgeFreeNoPro': 'Grátis {free} · Sem Pro',
 
   // AiSettingsPanel
-  'settings.ai.modelLabel': 'Model', // [pt-BR] "model" mantido em inglês conforme glossário
-  'settings.ai.searchPlaceholder': 'Buscar models…',
+  'settings.ai.modelLabel': 'Modelo',
+  'settings.ai.searchPlaceholder': 'Buscar modelos…',
   'settings.ai.groupCustom': 'Personalizado',
   'settings.ai.groupOfficial': 'Oficial',
-  'settings.ai.noMatch': 'Nenhum model correspondente',
-  'settings.ai.modelUnavailable': 'O model atual está indisponível (chave de API ausente ou config incompleta). Use “Edit config.toml” abaixo para configurá-lo.', // [pt-BR] “Edit config.toml” mantido literal (rótulo citado na UI)
-  'settings.ai.officialBaseNote': 'Nota: os models oficiais sempre usam o endpoint oficial deles (o api_base de nível superior não se aplica). Para um endpoint proxy, configure [[llm.custom_providers]] em config.toml.',
+  'settings.ai.noMatch': 'Nenhum modelo correspondente',
+  'settings.ai.modelUnavailable': 'O modelo atual está indisponível (chave de API ausente ou config incompleta). Use “Edit config.toml” abaixo para configurá-lo.', // [pt-BR] “Edit config.toml” mantido literal (rótulo citado na UI)
+  'settings.ai.officialBaseNote': 'Nota: os modelos oficiais sempre usam o endpoint oficial deles (o api_base de nível superior não se aplica). Para um endpoint proxy, configure [[llm.custom_providers]] em config.toml.',
   'settings.ai.apiKeyLabel': 'Chave de API',
-  'settings.ai.apiKeyPlaceholder': 'Insira a chave de API deste model',
+  'settings.ai.apiKeyPlaceholder': 'Insira a chave de API deste modelo',
   'settings.ai.apiKeyReplacePlaceholder': 'Chave salva — insira uma nova para substituir',
   'settings.ai.saveKey': 'Salvar chave',
   'settings.ai.planApproval.title': 'Aprovar planos antes da execução',
