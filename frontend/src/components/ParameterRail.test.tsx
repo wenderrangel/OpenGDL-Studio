@@ -1,7 +1,16 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import { describe, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { ParameterRail } from './ParameterRail'
 import type { WorkbenchParameter } from '../api/types'
+import { useUiPrefsStore } from '../state/uiPrefsStore'
+
+beforeEach(() => {
+  useUiPrefsStore.setState({ locale: 'zh' })
+})
+
+afterEach(() => {
+  useUiPrefsStore.setState({ locale: 'pt-BR' })
+})
 
 // 参数面板「参数脚本」tab 内嵌的 Monaco 编辑器：测试环境 mock 掉
 // （与 PreviewWorkspaceStage.test 同款做法，避免引入 monaco/jsdom 依赖）。
