@@ -478,6 +478,7 @@ export const zh = {
   // P4-C 空态
   'preview.empty.title': '还没有可预览的模型',
   'preview.empty.hint': '打开/新建项目，或在 AI 面板描述一个构件',
+  'preview.compare.empty': '无参考图像',
   'editor.empty.title': '未打开脚本',
   'editor.empty.hint': '从工作区打开项目，或用 AI 生成',
 
@@ -485,6 +486,7 @@ export const zh = {
   'stage.tabsAria': '中间区视图',
   'stage.view.script': '脚本',
   'stage.view.3d': '3D',
+  'stage.view.compare': '对比',
   'stage.view.2d': '2D',
   'assistant.empty.title': '开始你的 GDL 工作流',
   'assistant.empty.hint': '用自然语言生成或修改 Archicad 构件',

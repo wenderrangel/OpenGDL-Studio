@@ -4,13 +4,14 @@ import { useWorkbenchStore } from '../../state/useWorkbenchStore'
 import { PanelEmpty } from '../../components/PanelEmpty'
 import { useT } from '../../i18n'
 import { usePreview2DSource, usePreviewSource } from './usePreviewSource'
+import { ComparePane } from './ComparePane'
 
 const ScriptEditor = lazy(() => import('../../components/ScriptEditor').then((m) => ({ default: m.ScriptEditor })))
 const PreviewViewport = lazy(() => import('../../components/PreviewViewport').then((m) => ({ default: m.PreviewViewport })))
 const Preview2DViewport = lazy(() => import('../../components/Preview2DViewport').then((m) => ({ default: m.Preview2DViewport })))
 
-/** 中间栏三视图：脚本编辑器 / 3D 预览 / 2D 预览 */
-export type CenterView = 'editor' | '3d' | '2d'
+/** 中间栏视图：脚本编辑器 / 3D 预览 / Compare / 2D 预览 */
+export type CenterView = 'editor' | '3d' | 'compare' | '2d'
 
 interface PreviewWorkspaceStageProps {
   centerView: CenterView
@@ -27,6 +28,7 @@ interface PreviewWorkspaceStageProps {
   activeFocusKey: number | null
   /** SF1：源操作进行中主编辑器临时只读 */
   sourceBusy?: boolean
+  referenceImageUrl?: string | null
   onCenterViewChange: (view: CenterView) => void
   onFloatPreview: () => void
   onChangeScript: (content: string) => void
@@ -49,6 +51,7 @@ export function PreviewWorkspaceStage({
   activeFocusEndLine,
   activeFocusKey,
   sourceBusy = false,
+  referenceImageUrl = null,
   onCenterViewChange,
   onFloatPreview,
   onChangeScript,
@@ -73,16 +76,20 @@ export function PreviewWorkspaceStage({
     onCenterViewChange(view)
   }
 
-  // 三个舞台常驻 DOM、用 display 切换：保证来回切换不丢 3D 相机视角和编辑器滚动位置
+  // 舞台常驻 DOM、用 display 切换：保证来回切换不丢 3D 相机视角和编辑器滚动位置
   return (
     <div className="center-stage">
       <div className="rail-tabs center-stage-tabs" role="tablist" aria-label={t('stage.tabsAria')}>
         <StageTab view="editor" centerView={centerView} onSelect={selectView} label={t('stage.view.script')} />
         <StageTab view="3d" centerView={centerView} onSelect={selectView} label={t('stage.view.3d')} />
+        <StageTab view="compare" centerView={centerView} onSelect={selectView} label={t('stage.view.compare')} />
         <StageTab view="2d" centerView={centerView} onSelect={selectView} label={t('stage.view.2d')} />
       </div>
-      <div className="center-stage-body">
-        <section className={`workbench-main-stage preview-workspace-stage${centerView === '3d' ? '' : ' stage-hidden'}`}>
+      <div className={`center-stage-body${centerView === 'compare' ? ' center-stage-body--compare' : ''}`}>
+        <section className={`workbench-main-stage compare-pane-stage${centerView === 'compare' ? '' : ' stage-hidden'}`}>
+          <ComparePane referenceImageUrl={referenceImageUrl} />
+        </section>
+        <section className={`workbench-main-stage preview-workspace-stage${centerView === '3d' || centerView === 'compare' ? '' : ' stage-hidden'}`}>
           <Suspense fallback={<div className="viewport-loading" />}>
             <PreviewViewport
               preview={displayPreview}

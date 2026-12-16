@@ -856,6 +856,41 @@ button:focus-visible {
   grid-template-rows: minmax(0, 1fr);
 }
 
+.center-stage-body--compare {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.compare-pane-stage {
+  min-height: 0;
+  display: grid;
+}
+
+.center-stage-body--compare .compare-pane-stage {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.center-stage-body--compare .preview-workspace-stage {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.compare-pane {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--main-stage-bg);
+}
+
+.compare-pane__image {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
 .preview-workspace-stage,
 .preview-2d-stage {
   min-height: 0;

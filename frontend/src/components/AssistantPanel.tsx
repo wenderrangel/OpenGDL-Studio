@@ -67,6 +67,7 @@ interface AssistantPanelProps {
   draftSeed?: string | null
   onConsumeDraftSeed?: () => void
   onDistillAssistantHistory?: () => void | Promise<void>
+  onAdoptedReferenceChange?: (url: string | null) => void
 }
 
 /** 面板内带 token 的已贴图片（token 与草稿里的 [图N] 对应，按 attach 顺序递增）。 */
@@ -117,6 +118,7 @@ export function AssistantPanel({
   draftSeed = null,
   onConsumeDraftSeed,
   onDistillAssistantHistory,
+  onAdoptedReferenceChange,
 }: AssistantPanelProps) {
   const [draft, setDraft] = useState('')
   const [attachments, setAttachments] = useState<AttachedImage[]>([])
@@ -148,6 +150,9 @@ export function AssistantPanel({
     })
     return () => { cancelled = true }
   }, [currentProjectPath])
+  useEffect(() => {
+    onAdoptedReferenceChange?.(adoptedReference?.url ?? null)
+  }, [adoptedReference, onAdoptedReferenceChange])
   const t = useT()
   const { confirm, dialogNode } = useThemedDialog()
   const savedConfirmDefault = llmSettings?.confirm_before_execute ?? false

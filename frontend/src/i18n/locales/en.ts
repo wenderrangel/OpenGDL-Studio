@@ -482,6 +482,7 @@ export const en: Record<LocaleKey, string> = {
   // P4-C empty states
   'preview.empty.title': 'No model to preview yet',
   'preview.empty.hint': 'Open or create a project, or describe a component in the AI panel',
+  'preview.compare.empty': 'No reference image',
   'editor.empty.title': 'No script loaded',
   'editor.empty.hint': 'Open a project from the workspace, or generate with AI',
 
@@ -489,6 +490,7 @@ export const en: Record<LocaleKey, string> = {
   'stage.tabsAria': 'Center stage views',
   'stage.view.script': 'Script',
   'stage.view.3d': '3D',
+  'stage.view.compare': 'Compare',
   'stage.view.2d': '2D',
   'assistant.empty.title': 'Start your GDL workflow',
   'assistant.empty.hint': 'Generate or modify Archicad components in natural language',

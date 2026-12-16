@@ -996,20 +996,35 @@ describe('AssistantPanel reference adoption lifecycle (R3)', () => {
   test('restores backend selection on mount and re-fetches when the project changes', async () => {
     const client = await import('../api/client')
     const fetchSelected = client.fetchSelectedReferences as ReturnType<typeof vi.fn>
+    const onAdoptedReferenceChange = vi.fn()
     fetchSelected.mockClear()
     fetchSelected.mockResolvedValue([{ id: 'ref_1', url: 'https://images.example.com/hw1.jpg' }])
 
     const { rerender } = render(
-      <AssistantPanel {...baseProps} messages={[REFERENCE_MESSAGE]} currentProjectPath="/ws/hsf/A" />,
+      <AssistantPanel
+        {...baseProps}
+        messages={[REFERENCE_MESSAGE]}
+        currentProjectPath="/ws/hsf/A"
+        onAdoptedReferenceChange={onAdoptedReferenceChange}
+      />,
     )
     await waitFor(() => expect(fetchSelected).toHaveBeenCalledTimes(1))
+    await waitFor(() => expect(onAdoptedReferenceChange).toHaveBeenLastCalledWith('https://images.example.com/hw1.jpg'))
     fireEvent.click(screen.getByText(/参考图（1）/))
     expect(screen.getByText('✓ 已采用')).toBeTruthy()
 
     // 项目切换 → 重新拉取（新项目后端无选择 → UI 清空）
     fetchSelected.mockResolvedValue([])
-    rerender(<AssistantPanel {...baseProps} messages={[REFERENCE_MESSAGE]} currentProjectPath="/ws/hsf/B" />)
+    rerender(
+      <AssistantPanel
+        {...baseProps}
+        messages={[REFERENCE_MESSAGE]}
+        currentProjectPath="/ws/hsf/B"
+        onAdoptedReferenceChange={onAdoptedReferenceChange}
+      />,
+    )
     await waitFor(() => expect(fetchSelected).toHaveBeenCalledTimes(2))
+    await waitFor(() => expect(onAdoptedReferenceChange).toHaveBeenLastCalledWith(null))
     await waitFor(() => expect(screen.getByText('采用')).toBeTruthy())
     expect(screen.queryByText('✓ 已采用')).toBeNull()
   })

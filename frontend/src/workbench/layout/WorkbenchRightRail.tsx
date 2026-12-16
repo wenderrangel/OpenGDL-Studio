@@ -74,6 +74,7 @@ interface WorkbenchRightRailProps {
   draftSeed?: string | null
   onConsumeDraftSeed?: () => void
   onDistillAssistantHistory?: () => void | Promise<void>
+  onAdoptedReferenceChange?: (url: string | null) => void
 }
 
 export function WorkbenchRightRail({
@@ -130,6 +131,7 @@ export function WorkbenchRightRail({
   draftSeed,
   onConsumeDraftSeed,
   onDistillAssistantHistory,
+  onAdoptedReferenceChange,
 }: WorkbenchRightRailProps) {
   // P1b：预览质量档是 store 会话态，视口只消费，不走 props 倒灌
   const previewQuality = useWorkbenchStore((state) => state.previewQuality)
@@ -300,6 +302,7 @@ export function WorkbenchRightRail({
             draftSeed={draftSeed}
             onConsumeDraftSeed={onConsumeDraftSeed}
             onDistillAssistantHistory={onDistillAssistantHistory}
+            onAdoptedReferenceChange={onAdoptedReferenceChange}
           />
         )}
       </div>

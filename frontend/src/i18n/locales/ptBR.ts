@@ -479,6 +479,7 @@ export const ptBR: Record<LocaleKey, string> = {
   // P4-C empty states
   'preview.empty.title': 'Nenhum modelo para visualizar ainda',
   'preview.empty.hint': 'Abra ou crie um projeto, ou descreva um componente no painel de IA',
+  'preview.compare.empty': 'Nenhuma imagem de referência',
   'editor.empty.title': 'Nenhum script carregado',
   'editor.empty.hint': 'Abra um projeto da área de trabalho, ou gere com IA',
 
@@ -486,6 +487,7 @@ export const ptBR: Record<LocaleKey, string> = {
   'stage.tabsAria': 'Visualizações do palco central',
   'stage.view.script': 'Script',
   'stage.view.3d': '3D',
+  'stage.view.compare': 'Comparar',
   'stage.view.2d': '2D',
   'assistant.empty.title': 'Inicie seu fluxo de trabalho GDL',
   'assistant.empty.hint': 'Gere ou modifique componentes Archicad em linguagem natural',

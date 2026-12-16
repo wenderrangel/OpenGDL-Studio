@@ -44,7 +44,13 @@ export function WorkbenchApp() {
   const [floatingPreviewOpen, setFloatingPreviewOpen] = useState(false)
   const [vktrsPrompt, setVktrsPrompt] = useState('')
   const [vktrsAttachments, setVktrsAttachments] = useState<AssistantImageAttachment[]>([])
-  // 中间栏视图：脚本 / 3D / 2D 三舞台互斥（默认编辑器，不改既有默认体验）
+  const [adoptedReferenceUrl, setAdoptedReferenceUrl] = useState<string | null>(null)
+  const referenceImageUrl =
+    adoptedReferenceUrl ??
+    (vktrsAttachments[0]
+      ? `data:${vktrsAttachments[0].mime};base64,${vktrsAttachments[0].b64}`
+      : null)
+  // 中间栏视图：脚本 / 3D / 2D / Compare 四舞台切换（默认编辑器，不改既有默认体验）
   const [centerView, setCenterView] = useState<CenterView>('editor')
   const [editorFocus, setEditorFocus] = useState<{
     scriptName: string
@@ -59,6 +65,9 @@ export function WorkbenchApp() {
   const draftParameters = useWorkbenchStore((state) => state.draftParameters)
   const effectiveParameters = useWorkbenchStore((state) => state.effectiveParameters)
   const projectEpoch = useWorkbenchStore((state) => state.projectEpoch)
+  useEffect(() => {
+    setAdoptedReferenceUrl(null)
+  }, [projectEpoch])
   const preview = useWorkbenchStore((state) => state.preview)
   const preview2d = useWorkbenchStore((state) => state.preview2d)
   const warnings = useWorkbenchStore((state) => state.warnings)
@@ -527,6 +536,7 @@ export function WorkbenchApp() {
             onRefreshPreview={() => void loadPreview3D()}
             onLoadPreview2D={() => void loadPreview2D()}
             onRevealSource={(scriptName, lineNumber, endLine) => focusDiagnosticIssue({ script: scriptName, line: lineNumber, severity: 'error', message: '' }, endLine)}
+            referenceImageUrl={referenceImageUrl}
           />
         )}
         right={(
@@ -584,6 +594,7 @@ export function WorkbenchApp() {
             draftSeed={assistantDraftSeed}
             onConsumeDraftSeed={consumeAssistantDraftSeed}
             onDistillAssistantHistory={() => void distillAssistantHistory()}
+            onAdoptedReferenceChange={setAdoptedReferenceUrl}
           />
         )}
       />
