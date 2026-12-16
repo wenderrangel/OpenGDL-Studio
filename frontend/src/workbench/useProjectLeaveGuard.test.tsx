@@ -1,7 +1,16 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { beforeEach, describe, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { useProjectLeaveGuard } from './useProjectLeaveGuard'
 import { workbenchStore } from '../state/workbenchStore'
+import { useUiPrefsStore } from '../state/uiPrefsStore'
+
+beforeEach(() => {
+  useUiPrefsStore.setState({ locale: 'zh' })
+})
+
+afterEach(() => {
+  useUiPrefsStore.setState({ locale: 'pt-BR' })
+})
 
 // SF1（F04）：离开项目共用确认的守卫级回归（AC21–AC26 的 UI 判定部分；
 // 逐入口接线在 browser smoke 里覆盖）。

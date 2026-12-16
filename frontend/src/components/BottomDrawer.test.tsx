@@ -1,8 +1,17 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import { describe, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { BottomDrawer } from './BottomDrawer'
 import { DRAWER_STATE_STORAGE_KEY } from '../workbench/layout/resizableWorkspace'
 import type { MockCompileResponse } from '../api/types'
+import { useUiPrefsStore } from '../state/uiPrefsStore'
+
+beforeEach(() => {
+  useUiPrefsStore.setState({ locale: 'zh' })
+})
+
+afterEach(() => {
+  useUiPrefsStore.setState({ locale: 'pt-BR' })
+})
 
 function makeResult(overrides: Partial<MockCompileResponse> = {}): MockCompileResponse {
   return {

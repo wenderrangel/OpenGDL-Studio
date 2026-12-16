@@ -1,7 +1,16 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { describe, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { DeliveryCard, shouldSuppressAutoFixLabel } from './DeliveryCard'
 import type { DeliveryPresentation } from '../api/types'
+import { useUiPrefsStore } from '../state/uiPrefsStore'
+
+beforeEach(() => {
+  useUiPrefsStore.setState({ locale: 'zh' })
+})
+
+afterEach(() => {
+  useUiPrefsStore.setState({ locale: 'pt-BR' })
+})
 
 function partialPresentation(overrides: Partial<DeliveryPresentation> = {}): DeliveryPresentation {
   return {
