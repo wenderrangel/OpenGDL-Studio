@@ -511,6 +511,14 @@ export const ptBR: Record<LocaleKey, string> = {
   'drawer.collapseTitle': 'Colapsar gaveta inferior',
   'drawer.expandTitle': 'Expandir gaveta inferior',
 
+  // Ações inferiores do workbench VKTRS
+  'bottomActions.generateObject': 'Gerar Objeto',
+  'bottomActions.compile': 'Compilar',
+  'bottomActions.sendToArchicad': 'Enviar ao Archicad',
+  'bottomActions.generating': 'Gerando...',
+  'bottomActions.compiling': 'Compilando...',
+  'bottomActions.sending': 'Enviando...',
+
   // Auto-update (Tauri desktop, tauri-plugin-updater)
   'update.banner.title': 'Nova versão {version} disponível',
   'update.banner.current': 'atual {version}',

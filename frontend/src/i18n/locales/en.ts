@@ -514,6 +514,14 @@ export const en: Record<LocaleKey, string> = {
   'drawer.collapseTitle': 'Collapse bottom drawer',
   'drawer.expandTitle': 'Expand bottom drawer',
 
+  // VKTRS workbench bottom actions
+  'bottomActions.generateObject': 'Generate Object',
+  'bottomActions.compile': 'Compile',
+  'bottomActions.sendToArchicad': 'Send to Archicad',
+  'bottomActions.generating': 'Generating...',
+  'bottomActions.compiling': 'Compiling...',
+  'bottomActions.sending': 'Sending...',
+
   // Auto-update (Tauri desktop, tauri-plugin-updater)
   'update.banner.title': 'New version {version} available',
   'update.banner.current': 'current {version}',

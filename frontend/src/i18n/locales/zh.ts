@@ -510,6 +510,14 @@ export const zh = {
   'drawer.collapseTitle': '收起底部抽屉',
   'drawer.expandTitle': '展开底部抽屉',
 
+  // VKTRS 工作台底部操作
+  'bottomActions.generateObject': '生成对象',
+  'bottomActions.compile': '编译',
+  'bottomActions.sendToArchicad': '发送到 Archicad',
+  'bottomActions.generating': '生成中...',
+  'bottomActions.compiling': '编译中...',
+  'bottomActions.sending': '发送中...',
+
   // 自动更新（Tauri 桌面端，tauri-plugin-updater）
   'update.banner.title': '发现新版本 {version}',
   'update.banner.current': '当前 {version}',

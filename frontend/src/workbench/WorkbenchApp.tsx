@@ -11,6 +11,7 @@ import { useUpdateStore } from '../state/updateStore'
 import { useWorkbenchStore } from '../state/useWorkbenchStore'
 import { workbenchStore } from '../state/workbenchStore'
 import { ResizableWorkspaceGrid } from './layout/ResizableWorkspaceGrid'
+import { BottomActionBar } from './layout/BottomActionBar'
 import { VKTRSLeftRail } from './layout/VKTRSLeftRail'
 import { VKTRSRightRail } from './layout/VKTRSRightRail'
 import { UpdateDialog } from './update/UpdateDialog'
@@ -261,6 +262,10 @@ export function WorkbenchApp() {
   const activeScriptContent = activeScriptName ? scriptContents[activeScriptName] ?? '' : ''
   const hasDirtyScript = activeScriptName ? Boolean(dirtyScripts[activeScriptName]) : false
   const hasAnyDirtyScript = Object.values(dirtyScripts).some(Boolean)
+  const canGenerate =
+    !(vktrsPrompt.trim() === '' && vktrsAttachments.length === 0) && !assistantBusy && !sourceActionBusy
+  const canCompile = !!project?.path && !compiling && !sourceActionBusy
+  const canSendToArchicad = !!tapirStatus?.tapir_available && !tapirBusy
   const activeFocusLine = editorFocus?.scriptName === activeScriptName ? editorFocus.line : null
   const activeFocusEndLine = editorFocus?.scriptName === activeScriptName ? editorFocus.endLine : null
   const activeFocusKey = editorFocus?.scriptName === activeScriptName ? editorFocus.token : null
@@ -606,6 +611,17 @@ export function WorkbenchApp() {
             onAdoptedReferenceChange={setAdoptedReferenceUrl}
           />
         )}
+      />
+      <BottomActionBar
+        onGenerate={submitVKTRSPrompt}
+        canGenerate={canGenerate}
+        generateBusy={assistantBusy}
+        onCompile={() => void compileCurrentProject()}
+        canCompile={canCompile}
+        compileBusy={compiling}
+        onSendToArchicad={() => void applyTapirParameters()}
+        canSendToArchicad={canSendToArchicad}
+        sendBusy={tapirBusy}
       />
       <BottomDrawer
         warnings={warnings}
