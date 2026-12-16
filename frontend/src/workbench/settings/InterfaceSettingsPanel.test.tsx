@@ -1,12 +1,12 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, beforeEach, describe, expect, test } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { InterfaceSettingsPanel, interfaceSummary } from './InterfaceSettingsPanel'
 import { useUiPrefsStore } from '../../state/uiPrefsStore'
 
 const STORAGE_KEY = 'openbrep-ui-prefs'
 
 function resetUiPrefs() {
-  useUiPrefsStore.setState({ locale: 'zh' })
+  useUiPrefsStore.setState({ locale: 'pt-BR' })
   window.localStorage.removeItem(STORAGE_KEY)
 }
 
@@ -14,7 +14,7 @@ describe('InterfaceSettingsPanel', () => {
   beforeEach(resetUiPrefs)
   afterEach(resetUiPrefs)
 
-  test('defaults to Chinese selected', () => {
+  test('renders Chinese selected when locale is zh', () => {
     render(<InterfaceSettingsPanel locale="zh" onLocaleChange={() => undefined} />)
 
     expect(screen.getByRole('radio', { name: '中文' })).toHaveProperty('checked', true)
@@ -31,6 +31,7 @@ describe('InterfaceSettingsPanel', () => {
   })
 
   test('renders the language label and description via t()', () => {
+    useUiPrefsStore.setState({ locale: 'zh' })
     render(<InterfaceSettingsPanel locale="zh" onLocaleChange={() => undefined} />)
 
     expect(screen.getByText('语言')).toBeTruthy()
@@ -49,8 +50,17 @@ describe('useUiPrefsStore', () => {
   beforeEach(resetUiPrefs)
   afterEach(resetUiPrefs)
 
-  test('defaults to zh', () => {
+  test('setState to zh updates the locale', () => {
+    useUiPrefsStore.setState({ locale: 'zh' })
+
     expect(useUiPrefsStore.getState().locale).toBe('zh')
+  })
+
+  test('store default locale is pt-BR', async () => {
+    vi.resetModules()
+    const { useUiPrefsStore: freshStore } = await import('../../state/uiPrefsStore')
+
+    expect(freshStore.getState().locale).toBe('pt-BR')
   })
 
   test('setLocale updates state and persists to localStorage', () => {
