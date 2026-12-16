@@ -1,7 +1,16 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { describe, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { WorkspacePanel } from './WorkspacePanel'
 import type { WorkspaceInfo, WorkspaceSearchHit } from '../../api/types'
+import { useUiPrefsStore } from '../../state/uiPrefsStore'
+
+beforeEach(() => {
+  useUiPrefsStore.setState({ locale: 'zh' })
+})
+
+afterEach(() => {
+  useUiPrefsStore.setState({ locale: 'pt-BR' })
+})
 
 function makeWorkspace(): WorkspaceInfo {
   return {

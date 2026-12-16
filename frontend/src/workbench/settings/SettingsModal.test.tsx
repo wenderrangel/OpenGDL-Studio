@@ -1,8 +1,17 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { cloneElement, type ComponentProps } from 'react'
-import { describe, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { SettingsModal } from './SettingsModal'
 import type { DistilledLesson, LlmSettings } from '../../api/types'
+import { useUiPrefsStore } from '../../state/uiPrefsStore'
+
+beforeEach(() => {
+  useUiPrefsStore.setState({ locale: 'zh' })
+})
+
+afterEach(() => {
+  useUiPrefsStore.setState({ locale: 'pt-BR' })
+})
 
 function renderSettingsModal(
   llmSettings: LlmSettings,
