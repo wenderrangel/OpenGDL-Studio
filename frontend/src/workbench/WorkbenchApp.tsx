@@ -12,7 +12,7 @@ import { useWorkbenchStore } from '../state/useWorkbenchStore'
 import { workbenchStore } from '../state/workbenchStore'
 import { ResizableWorkspaceGrid } from './layout/ResizableWorkspaceGrid'
 import { VKTRSLeftRail } from './layout/VKTRSLeftRail'
-import { WorkbenchRightRail } from './layout/WorkbenchRightRail'
+import { VKTRSRightRail } from './layout/VKTRSRightRail'
 import { UpdateDialog } from './update/UpdateDialog'
 import { FloatingPreviewWindow } from './preview/FloatingPreviewWindow'
 import { PreviewWorkspaceStage, type CenterView } from './preview/PreviewWorkspaceStage'
@@ -481,27 +481,6 @@ export function WorkbenchApp() {
             onTrashWorkspaceProject={(path) => void trashWorkspaceProject(path)}
             onSelectProjectPath={openProjectPath}
             sourceBusy={sourceActionBusy}
-            scripts={scripts}
-            activeScriptName={activeScriptName}
-            dirtyScripts={dirtyScripts}
-            groupedParameters={grouped}
-            parameterIssues={parameterIssues}
-            draftParameters={draftParameters}
-            effectiveParameters={effectiveParameters}
-            applying={applying}
-            onSelectScript={openScriptInEditor}
-            onChangeParameter={(name, value) => void setDraftParameter(name, value)}
-            onApplyParameters={() => void applyDraftParameters()}
-            onResetParameters={resetDraftParameters}
-            onAddParameter={addProjectParameter}
-            onUpdateParameter={updateProjectParameter}
-            onDeleteParameter={deleteProjectParameter}
-            onValidateParameters={() => void validateProjectParameters()}
-            paramScriptContent={scriptContents['vl.gdl'] ?? ''}
-            paramScriptDirty={Boolean(dirtyScripts['vl.gdl'])}
-            paramScriptSaving={scriptSaving}
-            onParamScriptChange={(content) => void updateScriptContent('vl.gdl', content)}
-            onParamScriptSave={() => void saveScript('vl.gdl')}
             attachments={vktrsAttachments}
             onAttachmentsChange={setVktrsAttachments}
             prompt={vktrsPrompt}
@@ -540,12 +519,30 @@ export function WorkbenchApp() {
           />
         )}
         right={(
-          <WorkbenchRightRail
+          <VKTRSRightRail
             activeRailPanel={activeRailPanel}
             preview={preview}
             preview2d={preview2d}
             warnings={warnings}
             hasDirtyScripts={hasAnyDirtyScript}
+            mockCompileResult={mockCompileResult}
+            scripts={scripts}
+            activeScriptName={activeScriptName}
+            activeScriptContent={activeScriptContent}
+            hasDirtyScript={hasDirtyScript}
+            dirtyScripts={dirtyScripts}
+            activeFocusLine={activeFocusLine}
+            activeFocusEndLine={activeFocusEndLine}
+            activeFocusKey={activeFocusKey}
+            sourceBusy={sourceActionBusy}
+            groupedParameters={grouped}
+            parameterIssues={parameterIssues}
+            draftParameters={draftParameters}
+            effectiveParameters={effectiveParameters}
+            applying={applying}
+            paramScriptContent={scriptContents['vl.gdl'] ?? ''}
+            paramScriptDirty={Boolean(dirtyScripts['vl.gdl'])}
+            paramScriptSaving={scriptSaving}
             tapirStatus={tapirStatus}
             tapirBusy={tapirBusy}
             assistantMessages={assistantMessages}
@@ -560,6 +557,18 @@ export function WorkbenchApp() {
             onSetActiveRailPanel={setActiveRailPanel}
             onLoadPreview3D={() => void loadPreview3D()}
             onLoadPreview2D={() => void loadPreview2D()}
+            onSelectScript={(scriptName) => void openScript(scriptName)}
+            onChangeScript={updateActiveScriptContent}
+            onChangeParameter={(name, value) => void setDraftParameter(name, value)}
+            onApplyParameters={() => void applyDraftParameters()}
+            onResetParameters={resetDraftParameters}
+            onAddParameter={addProjectParameter}
+            onUpdateParameter={updateProjectParameter}
+            onDeleteParameter={deleteProjectParameter}
+            onValidateParameters={() => void validateProjectParameters()}
+            onParamScriptChange={(content) => void updateScriptContent('vl.gdl', content)}
+            onParamScriptSave={() => void saveScript('vl.gdl')}
+            onIssueSelect={focusDiagnosticIssue}
             onExpandPreview={() => setCenterView('3d')}
             onFloatPreview={() => setFloatingPreviewOpen(true)}
             onRefreshTapirStatus={() => void refreshTapirStatus()}

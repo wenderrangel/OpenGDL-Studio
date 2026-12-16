@@ -809,7 +809,7 @@ export function createAssistantActions({ api, get, set }: WorkbenchActionContext
   }
 
   return {
-    setActiveRailPanel(panel: '3d' | '2d' | 'inspect' | 'ai') {
+    setActiveRailPanel(panel: '3d' | '2d' | 'inspect' | 'ai' | 'parameters' | 'scripts' | 'validation') {
       set({ activeRailPanel: panel })
     },
 

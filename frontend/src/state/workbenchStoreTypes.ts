@@ -340,7 +340,7 @@ export interface WorkbenchState {
   interruptedContext: { message: string; intent: string } | null
   /** ST03：delivery continue 上下文（原 run + 原始指令；项目切换/恢复后清空） */
   pendingDeliveryContinue: import('../api/types').DeliveryContinueFrom | null
-  activeRailPanel: '3d' | '2d' | 'inspect' | 'ai'
+  activeRailPanel: '3d' | '2d' | 'inspect' | 'ai' | 'parameters' | 'scripts' | 'validation'
   assistantBusy: boolean
   assistantMessages: AssistantMessage[]
   /** P6b 整理指令草稿通道：distill 成功后写入，AssistantPanel 监听填入输入框并消费（绝不自动发送） */
@@ -458,7 +458,7 @@ export interface WorkbenchState {
   loadTapirParameters: () => Promise<void>
   applyTapirParameters: () => Promise<void>
   compileCurrentProject: () => Promise<void>
-  setActiveRailPanel: (panel: '3d' | '2d' | 'inspect' | 'ai') => void
+  setActiveRailPanel: (panel: '3d' | '2d' | 'inspect' | 'ai' | 'parameters' | 'scripts' | 'validation') => void
   loadAssistantHistory: () => Promise<void>
   clearAssistantHistory: () => Promise<void>
   resetAssistantConversation: () => void

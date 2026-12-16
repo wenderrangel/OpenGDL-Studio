@@ -1,28 +1,61 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useState } from 'react'
+import type { ReactNode } from 'react'
 import { AssistantPanel } from '../../components/AssistantPanel'
+import { ParameterRail } from '../../components/ParameterRail'
+import { ScriptTree } from '../../components/ScriptTree'
 import { useT } from '../../i18n'
 import type {
+  AddParameterRequest,
   AssistantImageAttachment,
   AssistantMessage,
+  CompileIssue,
+  EffectiveParameterObservation,
   Preview2DPayload,
   PreviewPayload,
+  ProjectScript,
   TapirStatus,
+  UpdateParameterRequest,
+  WorkbenchParameter,
 } from '../../api/types'
+import { PanelEmpty } from '../../components/PanelEmpty'
 import { useWorkbenchStore } from '../../state/useWorkbenchStore'
 import { usePreview2DSource, usePreviewSource } from '../preview/usePreviewSource'
+import { ValidationLog } from './ValidationLog'
 
 const PreviewViewport = lazy(() => import('../../components/PreviewViewport').then((m) => ({ default: m.PreviewViewport })))
 const Preview2DViewport = lazy(() => import('../../components/Preview2DViewport').then((m) => ({ default: m.Preview2DViewport })))
+const ScriptEditor = lazy(() => import('../../components/ScriptEditor').then((m) => ({ default: m.ScriptEditor })))
 const TapirPanel = lazy(() => import('../tapir/TapirPanel').then((m) => ({ default: m.TapirPanel })))
 
-type ActiveRailPanel = '3d' | '2d' | 'inspect' | 'ai'
+type ActiveRailPanel = '3d' | '2d' | 'inspect' | 'ai' | 'parameters' | 'scripts' | 'validation'
 
-interface WorkbenchRightRailProps {
+interface VKTRSRightRailProps {
   activeRailPanel: ActiveRailPanel
   preview: PreviewPayload | null
   preview2d: Preview2DPayload | null
   warnings: string[]
   hasDirtyScripts: boolean
+  mockCompileResult: import('../../api/types').MockCompileResponse | null
+  scripts: ProjectScript[]
+  activeScriptName: string | null
+  activeScriptContent: string
+  hasDirtyScript: boolean
+  dirtyScripts: Record<string, boolean>
+  activeFocusLine: number | null
+  activeFocusEndLine: number | null
+  activeFocusKey: number | null
+  sourceBusy: boolean
+  groupedParameters: {
+    dimensions: WorkbenchParameter[]
+    properties: WorkbenchParameter[]
+  }
+  parameterIssues: string[]
+  draftParameters: Record<string, unknown>
+  effectiveParameters: Record<string, EffectiveParameterObservation>
+  applying: boolean
+  paramScriptContent: string
+  paramScriptDirty: boolean
+  paramScriptSaving: boolean
   tapirStatus: TapirStatus | null
   tapirBusy: boolean
   assistantMessages: AssistantMessage[]
@@ -45,6 +78,18 @@ interface WorkbenchRightRailProps {
   onHighlightTapirSelection: () => void
   onLoadTapirParameters: () => void
   onApplyTapirParameters: () => void
+  onSelectScript: (name: string) => void
+  onChangeScript: (content: string) => void
+  onChangeParameter: (name: string, value: unknown) => void
+  onApplyParameters: () => void
+  onResetParameters: () => void
+  onAddParameter: (parameter: AddParameterRequest) => Promise<boolean>
+  onUpdateParameter: (parameter: UpdateParameterRequest) => Promise<boolean>
+  onDeleteParameter: (name: string) => Promise<boolean>
+  onValidateParameters: () => void
+  onParamScriptChange: (content: string) => void
+  onParamScriptSave: () => void
+  onIssueSelect: (issue: CompileIssue) => void
   hasProject: boolean
   interruptedContext?: { message: string; intent: string } | null
   onProposalAction?: (id: string, action: 'select' | 'execute') => void
@@ -77,12 +122,30 @@ interface WorkbenchRightRailProps {
   onAdoptedReferenceChange?: (url: string | null) => void
 }
 
-export function WorkbenchRightRail({
+export function VKTRSRightRail({
   activeRailPanel,
   preview,
   preview2d,
   warnings,
   hasDirtyScripts,
+  mockCompileResult,
+  scripts,
+  activeScriptName,
+  activeScriptContent,
+  hasDirtyScript,
+  dirtyScripts,
+  activeFocusLine,
+  activeFocusEndLine,
+  activeFocusKey,
+  sourceBusy,
+  groupedParameters,
+  parameterIssues,
+  draftParameters,
+  effectiveParameters,
+  applying,
+  paramScriptContent,
+  paramScriptDirty,
+  paramScriptSaving,
   tapirStatus,
   tapirBusy,
   assistantMessages,
@@ -105,6 +168,18 @@ export function WorkbenchRightRail({
   onHighlightTapirSelection,
   onLoadTapirParameters,
   onApplyTapirParameters,
+  onSelectScript,
+  onChangeScript,
+  onChangeParameter,
+  onApplyParameters,
+  onResetParameters,
+  onAddParameter,
+  onUpdateParameter,
+  onDeleteParameter,
+  onValidateParameters,
+  onParamScriptChange,
+  onParamScriptSave,
+  onIssueSelect,
   hasProject,
   interruptedContext,
   onProposalAction,
@@ -132,7 +207,8 @@ export function WorkbenchRightRail({
   onConsumeDraftSeed,
   onDistillAssistantHistory,
   onAdoptedReferenceChange,
-}: WorkbenchRightRailProps) {
+}: VKTRSRightRailProps) {
+  const [scriptEditorExpanded, setScriptEditorExpanded] = useState(false)
   // P1b：预览质量档是 store 会话态，视口只消费，不走 props 倒灌
   const previewQuality = useWorkbenchStore((state) => state.previewQuality)
   const setPreviewQuality = useWorkbenchStore((state) => state.setPreviewQuality)
@@ -171,6 +247,15 @@ export function WorkbenchRightRail({
         </RailTab>
         <RailTab panel="ai" activeRailPanel={activeRailPanel} onSelect={onSetActiveRailPanel}>
           AI
+        </RailTab>
+        <RailTab panel="parameters" activeRailPanel={activeRailPanel} onSelect={onSetActiveRailPanel}>
+          {t('rightRail.tab.parameters')}
+        </RailTab>
+        <RailTab panel="scripts" activeRailPanel={activeRailPanel} onSelect={onSetActiveRailPanel}>
+          {t('rightRail.tab.scripts')}
+        </RailTab>
+        <RailTab panel="validation" activeRailPanel={activeRailPanel} onSelect={onSetActiveRailPanel}>
+          {t('validation.tab')}
         </RailTab>
       </div>
       <div className="rail-panel viewport-panel">
@@ -245,7 +330,7 @@ export function WorkbenchRightRail({
               />
             </Suspense>
           </>
-        ) : (
+        ) : activeRailPanel === 'ai' ? (
           <AssistantPanel
             messages={assistantMessages}
             busy={assistantBusy}
@@ -304,6 +389,80 @@ export function WorkbenchRightRail({
             onDistillAssistantHistory={onDistillAssistantHistory}
             onAdoptedReferenceChange={onAdoptedReferenceChange}
           />
+        ) : activeRailPanel === 'parameters' ? (
+          <ParameterRail
+            title="参数"
+            sections={[
+              { title: '尺寸', parameters: groupedParameters.dimensions },
+              { title: '属性', parameters: groupedParameters.properties },
+            ]}
+            parameterIssues={parameterIssues}
+            draftParameters={draftParameters}
+            effectiveParameters={effectiveParameters}
+            onChange={onChangeParameter}
+            onApply={onApplyParameters}
+            onReset={onResetParameters}
+            onAddParameter={onAddParameter}
+            onUpdateParameter={onUpdateParameter}
+            onDeleteParameter={onDeleteParameter}
+            onValidateParameters={onValidateParameters}
+            applying={applying}
+            sourceBusy={sourceBusy}
+            paramScriptContent={paramScriptContent}
+            paramScriptDirty={paramScriptDirty}
+            paramScriptSaving={paramScriptSaving}
+            onParamScriptChange={onParamScriptChange}
+            onParamScriptSave={onParamScriptSave}
+          />
+        ) : activeRailPanel === 'scripts' ? (
+          <div className="scripts-rail-panel">
+            <ScriptTree
+              scripts={scripts}
+              activeScript={activeScriptName}
+              dirtyScripts={dirtyScripts}
+              onSelect={onSelectScript}
+            />
+            <section className="script-editor-disclosure">
+              <button
+                type="button"
+                className="script-editor-disclosure__toggle"
+                aria-expanded={scriptEditorExpanded}
+                aria-controls="vktrs-script-editor-disclosure-content"
+                onClick={() => setScriptEditorExpanded((expanded) => !expanded)}
+              >
+                {t('scripts.editor.title')} {scriptEditorExpanded ? '▾' : '▸'}
+              </button>
+              <div
+                id="vktrs-script-editor-disclosure-content"
+                className={`script-editor-disclosure__content${scriptEditorExpanded ? '' : ' script-editor-disclosure__content--collapsed'}`}
+              >
+                {activeScriptName ? (
+                  <Suspense fallback={<div className="editor-loading" />}>
+                    <ScriptEditor
+                      scriptName={activeScriptName}
+                      content={activeScriptContent}
+                      onChange={onChangeScript}
+                      isDirty={hasDirtyScript}
+                      readOnly={sourceBusy}
+                      focusLine={activeFocusLine}
+                      focusEndLine={activeFocusEndLine}
+                      focusKey={activeFocusKey}
+                    />
+                  </Suspense>
+                ) : (
+                  <PanelEmpty icon="✎" title={t('editor.empty.title')} hint={t('editor.empty.hint')} />
+                )}
+              </div>
+            </section>
+          </div>
+        ) : (
+          <ValidationLog
+            parameterIssues={parameterIssues}
+            compileIssues={mockCompileResult?.issues ?? []}
+            warnings={warnings}
+            onIssueSelect={onIssueSelect}
+            onSelectPanel={onSetActiveRailPanel}
+          />
         )}
       </div>
     </aside>
@@ -319,7 +478,7 @@ function RailTab({
   panel: ActiveRailPanel
   activeRailPanel: ActiveRailPanel
   onSelect: (panel: ActiveRailPanel) => void
-  children: string
+  children: ReactNode
 }) {
   return (
     <button

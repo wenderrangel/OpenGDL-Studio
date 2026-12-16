@@ -823,7 +823,7 @@ button:focus-visible {
 .left-rail {
   min-width: 0;
   display: grid;
-  grid-template-rows: minmax(0, 0.20fr) minmax(190px, 0.34fr) minmax(120px, 0.24fr) minmax(0, 0.22fr);
+  grid-template-rows: minmax(0, 0.4fr) minmax(190px, 0.6fr);
   border-right: 1px solid var(--border);
 }
 
@@ -967,6 +967,44 @@ button:focus-visible {
   font-size: 10px;
 }
 
+.scripts-rail-panel {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 0.42fr) minmax(0, 0.58fr);
+  overflow: hidden;
+}
+
+.script-editor-disclosure {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 34px minmax(0, 1fr);
+  border-top: 1px solid var(--border);
+}
+
+.script-editor-disclosure__toggle {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+  padding: 0 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.script-editor-disclosure__content {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.script-editor-disclosure__content--collapsed {
+  display: none;
+}
+
 .script-editor {
   height: 100%;
   width: 100%;
@@ -1017,6 +1055,20 @@ button:focus-visible {
   background: var(--bg-panel);
 }
 
+.workbench-right-rail {
+  grid-template-rows: 40px minmax(0, 1fr);
+}
+
+.workbench-right-rail > .rail-tabs {
+  min-width: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+.workbench-right-rail > .rail-tabs > .rail-tab {
+  flex: 0 0 auto;
+}
+
 .rail-tabs {
   display: flex;
   gap: 4px;
@@ -1040,6 +1092,60 @@ button:focus-visible {
 .rail-panel,
 .viewport-panel {
   min-height: 0;
+}
+
+.rail-panel > .parameter-rail {
+  height: 100%;
+}
+
+.validation-log {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: auto;
+  padding: 12px;
+}
+
+.validation-log--empty {
+  display: grid;
+  place-items: center;
+}
+
+.validation-log__section + .validation-log__section {
+  margin-top: 16px;
+}
+
+.validation-log__heading {
+  margin: 0 0 8px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.validation-log__list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.validation-log__item {
+  width: 100%;
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  padding: 6px 8px;
+  font-size: 12px;
+  text-align: left;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.validation-log__item:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
 }
 
 /* viewport-panel 内部各 panel 自行管理滚动，外层不滚动 */

@@ -31,8 +31,8 @@ vi.mock('./layout/WorkbenchLeftRail', () => ({
   WorkbenchLeftRail: () => <div data-testid="left-rail">left</div>,
 }))
 
-vi.mock('./layout/WorkbenchRightRail', () => ({
-  WorkbenchRightRail: ({ onChat }: { onChat: (message: string, images: [], mode: 'plan') => void }) =>
+vi.mock('./layout/VKTRSRightRail', () => ({
+  VKTRSRightRail: ({ onChat }: { onChat: (message: string, images: [], mode: 'plan') => void }) =>
     <button data-testid="right-rail-plan" onClick={() => onChat('加背板', [], 'plan')}>plan</button>,
 }))
 
