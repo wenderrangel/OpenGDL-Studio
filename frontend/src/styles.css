@@ -823,8 +823,7 @@ button:focus-visible {
 .left-rail {
   min-width: 0;
   display: grid;
-  /* 布局零重排：工作区面板加在最上，脚本树/参数面板保持原位（比例略收） */
-  grid-template-rows: minmax(0, 0.30fr) minmax(170px, 0.36fr) minmax(0, 0.34fr);
+  grid-template-rows: minmax(0, 0.20fr) minmax(190px, 0.34fr) minmax(120px, 0.24fr) minmax(0, 0.22fr);
   border-right: 1px solid var(--border);
 }
 
@@ -2025,6 +2024,30 @@ button:focus-visible {
   gap: 8px;
   border-top: 1px solid var(--border);
   padding: 10px;
+}
+
+.vktrs-prompt-input {
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  align-content: stretch;
+}
+
+.vktrs-prompt-input textarea {
+  width: 100%;
+  min-height: 80px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  padding: 8px;
+  font: inherit;
+}
+
+.vktrs-prompt-input .assistant-model-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .assistant-actions {

@@ -2,7 +2,8 @@ import { useState, useRef, useCallback, useMemo, useEffect } from 'react'
 import type { FormEvent, KeyboardEvent } from 'react'
 import type { AssistantImageAttachment, AssistantMessage, CodexModelInfo, DeliveryPresentation, LlmModelOption, LlmSettings, ModifyAcceptance, PendingExtraction, PendingPlan, SkillProposal, VerificationReport, VisionExtraction, WorkspaceInfo } from '../api/types'
 import { detectChatIntent, isResumeMessage, INTENT_LABELS } from '../state/chatIntent'
-import { attachmentLabel, isImagePathText, MAX_ASSISTANT_IMAGES, validateAssistantImageFile } from './assistantImage'
+import { attachmentLabel, isImagePathText, MAX_ASSISTANT_IMAGES } from './assistantImage'
+import { getDroppedFiles, getPastedImageFiles, readAssistantImageFiles } from './assistantImageFiles'
 import { AssistantMarkdown } from './AssistantMarkdownView'
 import { AssistantReferenceGallery, assistantMessageImages } from './AssistantReferenceGallery'
 import { adoptReference, fetchSelectedReferences, setReferenceSelection } from '../api/client'
@@ -367,48 +368,13 @@ export function AssistantPanel({
   async function attachFiles(files: File[] | null) {
     if (!files || !files.length) return
     setImageError('')
-    const room = MAX_ASSISTANT_IMAGES - attachments.length
-    if (files.length > room) {
-      setImageError(
-        `最多 ${MAX_ASSISTANT_IMAGES} 张图片（已有 ${attachments.length} 张，最多再添 ${room} 张）。`,
-      )
-      return
-    }
-    const validated: AssistantImageAttachment[] = []
-    for (const file of files) {
-      const error = validateAssistantImageFile(file)
-      if (error) {
-        setImageError(`${file.name}: ${error}`)
-        continue
-      }
-      const attachment = await readFileAsAttachment(file)
-      if (attachment) validated.push(attachment)
-    }
-    if (!validated.length) return
+    const result = await readAssistantImageFiles(files, attachments.length)
+    if (result.error) setImageError(result.error)
+    if (!result.attachments.length) return
     const base = nextTokenBase()
-    const tokens = validated.map((_, i) => `图${base + i + 1}`)
-    setAttachments((prev) => [...prev, ...validated.map((img, i) => ({ ...img, token: tokens[i] }))])
+    const tokens = result.attachments.map((_, i) => `图${base + i + 1}`)
+    setAttachments((prev) => [...prev, ...result.attachments.map((img, i) => ({ ...img, token: tokens[i] }))])
     setDraft((prev) => prev + tokens.map((token) => `[${token}]`).join(''))
-  }
-
-  function readFileAsAttachment(file: File): Promise<AssistantImageAttachment | null> {
-    return new Promise((resolve) => {
-      const reader = new FileReader()
-      reader.onload = () => {
-        const result = String(reader.result || '')
-        const comma = result.indexOf(',')
-        resolve({
-          name: file.name,
-          mime: file.type || 'image/png',
-          b64: comma >= 0 ? result.slice(comma + 1) : result,
-        })
-      }
-      reader.onerror = () => {
-        setImageError('Image read failed')
-        resolve(null)
-      }
-      reader.readAsDataURL(file)
-    })
   }
 
   function removeAttachment(token: string) {
@@ -417,15 +383,7 @@ export function AssistantPanel({
   }
 
   function handlePaste(event: React.ClipboardEvent<HTMLTextAreaElement>) {
-    const items = event.clipboardData?.items
-    if (!items) return
-    const imageFiles: File[] = []
-    for (const item of items) {
-      if (item.kind === 'file' && item.type.startsWith('image/')) {
-        const file = item.getAsFile()
-        if (file) imageFiles.push(file)
-      }
-    }
+    const imageFiles = getPastedImageFiles(event.clipboardData?.items)
     if (imageFiles.length) {
       event.preventDefault()
       void attachFiles(imageFiles)
@@ -444,7 +402,7 @@ export function AssistantPanel({
 
   function handleDrop(event: React.DragEvent) {
     event.preventDefault()
-    const files = Array.from(event.dataTransfer?.files ?? [])
+    const files = getDroppedFiles(event.dataTransfer)
     if (files.length) void attachFiles(files)
   }
 

@@ -331,6 +331,12 @@ export const zh = {
   'assistant.modelPill.searchPlaceholder': '搜索全部模型…',
   'assistant.modelPill.unavailable': '当前模型不可用（缺少 API Key 或配置不完整）',
   'assistant.modelPill.menuLabel': '选择会话模型',
+  'assistant.prompt.label': 'VKTRS 提示',
+  'assistant.prompt.placeholder': '描述你想生成的构件；可拖放或粘贴参考图片…',
+  'assistant.prompt.attachImages': '添加图片',
+  'assistant.prompt.removeImage': '移除图片',
+  'assistant.prompt.send': '发送',
+  'assistant.prompt.imageOnlyPrompt': '请根据附加的参考图片生成一个构件。',
 
   // MODIFY acceptance report (V5)
   'assistant.acceptance.title': '验收报告',

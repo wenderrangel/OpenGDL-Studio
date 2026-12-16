@@ -11,7 +11,7 @@ import { useUpdateStore } from '../state/updateStore'
 import { useWorkbenchStore } from '../state/useWorkbenchStore'
 import { workbenchStore } from '../state/workbenchStore'
 import { ResizableWorkspaceGrid } from './layout/ResizableWorkspaceGrid'
-import { WorkbenchLeftRail } from './layout/WorkbenchLeftRail'
+import { VKTRSLeftRail } from './layout/VKTRSLeftRail'
 import { WorkbenchRightRail } from './layout/WorkbenchRightRail'
 import { UpdateDialog } from './update/UpdateDialog'
 import { FloatingPreviewWindow } from './preview/FloatingPreviewWindow'
@@ -42,6 +42,8 @@ export function WorkbenchApp() {
   const [settingsInitialFocus, setSettingsInitialFocus] = useState<'visibility' | undefined>()
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [floatingPreviewOpen, setFloatingPreviewOpen] = useState(false)
+  const [vktrsPrompt, setVktrsPrompt] = useState('')
+  const [vktrsAttachments, setVktrsAttachments] = useState<AssistantImageAttachment[]>([])
   // 中间栏视图：脚本 / 3D / 2D 三舞台互斥（默认编辑器，不改既有默认体验）
   const [centerView, setCenterView] = useState<CenterView>('editor')
   const [editorFocus, setEditorFocus] = useState<{
@@ -222,6 +224,14 @@ export function WorkbenchApp() {
       resetAssistantConversation()
     }
     await sendChat(message, images)
+  }
+
+  function submitVKTRSPrompt() {
+    const message = vktrsPrompt.trim() || t('assistant.prompt.imageOnlyPrompt')
+    const images = vktrsAttachments
+    setVktrsPrompt('')
+    setVktrsAttachments([])
+    void handleChat(message, images)
   }
   const confirmPendingPlan = useWorkbenchStore((state) => state.confirmPendingPlan)
   const revisePendingPlan = useWorkbenchStore((state) => state.revisePendingPlan)
@@ -445,7 +455,7 @@ export function WorkbenchApp() {
         previewWorkspaceOpen={centerView !== 'editor'}
         loading={loading}
         left={(
-          <WorkbenchLeftRail
+          <VKTRSLeftRail
             workspace={workspace}
             workspaceBusy={workspaceBusy}
             workspaceInitHint={workspaceInitHint}
@@ -483,6 +493,18 @@ export function WorkbenchApp() {
             paramScriptSaving={scriptSaving}
             onParamScriptChange={(content) => void updateScriptContent('vl.gdl', content)}
             onParamScriptSave={() => void saveScript('vl.gdl')}
+            attachments={vktrsAttachments}
+            onAttachmentsChange={setVktrsAttachments}
+            prompt={vktrsPrompt}
+            onPromptChange={setVktrsPrompt}
+            llmSettings={llmSettings}
+            codex={codexCatalog}
+            onSwitchModel={switchSessionLlmModel}
+            onResetModel={resetSessionLlmModel}
+            onEditVisibility={() => { setSettingsInitialFocus('visibility'); setSettingsOpen(true) }}
+            onOpenModelCatalog={() => void loadCodexCatalog()}
+            onSubmit={submitVKTRSPrompt}
+            busy={assistantBusy || sourceActionBusy}
           />
         )}
         main={(

@@ -1,10 +1,12 @@
 import { ParameterRail } from '../../components/ParameterRail'
 import { ScriptTree } from '../../components/ScriptTree'
 import { WorkspacePanel } from '../workspace/WorkspacePanel'
+import type { ReactNode } from 'react'
 import type { WorkspaceInfo, WorkspaceSearchHit } from '../../api/types'
 import type { AddParameterRequest, EffectiveParameterObservation, ProjectScript, UpdateParameterRequest, WorkbenchParameter } from '../../api/types'
 
-interface WorkbenchLeftRailProps {
+export interface WorkbenchLeftRailProps {
+  topContent?: ReactNode
   workspace: WorkspaceInfo | null
   workspaceBusy: boolean
   workspaceInitHint: string | null
@@ -56,6 +58,7 @@ export function WorkbenchLeftRail({
   workspaceSearching,
   workspaceSearchQuery,
   workspaceSearchHits,
+  topContent,
   onOpenWorkspace,
   onInitWorkspace,
   onCloseWorkspace,
@@ -89,7 +92,7 @@ export function WorkbenchLeftRail({
   onParamScriptSave,
 }: WorkbenchLeftRailProps) {
   return (
-    <aside className="left-rail">
+    <aside className="left-rail" data-testid="left-rail">
       <WorkspacePanel
         workspace={workspace}
         busy={workspaceBusy}
@@ -108,6 +111,8 @@ export function WorkbenchLeftRail({
         onLoadProjectPath={onSelectProjectPath}
         projectOpenDisabled={sourceBusy}
       />
+      {topContent}
+      {/* TODO(C6): mover ScriptTree e ParameterRail para VKTRSRightRail. */}
       <ScriptTree scripts={scripts} activeScript={activeScriptName} dirtyScripts={dirtyScripts} onSelect={onSelectScript} />
       <ParameterRail
         title="参数"

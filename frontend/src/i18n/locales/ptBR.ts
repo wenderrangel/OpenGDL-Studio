@@ -332,6 +332,12 @@ export const ptBR: Record<LocaleKey, string> = {
   'assistant.modelPill.searchPlaceholder': 'Buscar todos os modelos…',
   'assistant.modelPill.unavailable': 'O modelo atual está indisponível (chave de API ausente ou configuração incompleta)',
   'assistant.modelPill.menuLabel': 'Escolher modelo da sessão',
+  'assistant.prompt.label': 'Prompt VKTRS',
+  'assistant.prompt.placeholder': 'Descreva o objeto que deseja gerar; arraste ou cole imagens de referência…',
+  'assistant.prompt.attachImages': 'Anexar imagens',
+  'assistant.prompt.removeImage': 'Remover imagem',
+  'assistant.prompt.send': 'Enviar',
+  'assistant.prompt.imageOnlyPrompt': 'Gere um objeto com base nas imagens de referência anexadas.',
 
   // MODIFY acceptance report (V5)
   'assistant.acceptance.title': 'Relatório de aceitação',

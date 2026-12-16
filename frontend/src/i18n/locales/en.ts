@@ -335,6 +335,12 @@ export const en: Record<LocaleKey, string> = {
   'assistant.modelPill.searchPlaceholder': 'Search all models…',
   'assistant.modelPill.unavailable': 'Current model is unavailable (missing API key or incomplete config)',
   'assistant.modelPill.menuLabel': 'Choose session model',
+  'assistant.prompt.label': 'VKTRS prompt',
+  'assistant.prompt.placeholder': 'Describe the object you want to generate; drop or paste reference images…',
+  'assistant.prompt.attachImages': 'Attach images',
+  'assistant.prompt.removeImage': 'Remove image',
+  'assistant.prompt.send': 'Send',
+  'assistant.prompt.imageOnlyPrompt': 'Generate an object based on the attached reference images.',
 
   // MODIFY acceptance report (V5)
   'assistant.acceptance.title': 'Acceptance report',
