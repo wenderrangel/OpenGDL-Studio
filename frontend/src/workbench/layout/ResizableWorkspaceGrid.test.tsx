@@ -1,7 +1,16 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, test } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import { ResizableWorkspaceGrid } from './ResizableWorkspaceGrid'
 import { WORKSPACE_COLUMNS_STORAGE_KEY } from './resizableWorkspace'
+import { useUiPrefsStore } from '../../state/uiPrefsStore'
+
+beforeEach(() => {
+  useUiPrefsStore.setState({ locale: 'zh' })
+})
+
+afterEach(() => {
+  useUiPrefsStore.setState({ locale: 'pt-BR' })
+})
 
 afterEach(() => {
   window.localStorage.clear()

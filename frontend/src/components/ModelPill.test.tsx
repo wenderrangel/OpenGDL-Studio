@@ -1,8 +1,17 @@
-import { beforeEach, describe, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import type { LlmSettings } from '../api/types'
 import { ModelPill } from './ModelPill'
 import { useModelVisibilityStore } from '../state/modelVisibility'
+import { useUiPrefsStore } from '../state/uiPrefsStore'
+
+beforeEach(() => {
+  useUiPrefsStore.setState({ locale: 'zh' })
+})
+
+afterEach(() => {
+  useUiPrefsStore.setState({ locale: 'pt-BR' })
+})
 
 function makeLlmSettings(overrides: Partial<LlmSettings> = {}): LlmSettings {
   return {

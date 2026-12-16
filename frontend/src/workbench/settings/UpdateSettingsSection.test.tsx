@@ -1,8 +1,17 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import { beforeEach, describe, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { UpdateSettingsSection } from './UpdateSettingsSection'
 import { useUpdateStore } from '../../state/updateStore'
 import { checkForUpdate, isTauriDesktop } from '../../api/updater'
+import { useUiPrefsStore } from '../../state/uiPrefsStore'
+
+beforeEach(() => {
+  useUiPrefsStore.setState({ locale: 'zh' })
+})
+
+afterEach(() => {
+  useUiPrefsStore.setState({ locale: 'pt-BR' })
+})
 
 vi.mock('../../api/updater', () => ({
   isTauriDesktop: vi.fn(() => true),

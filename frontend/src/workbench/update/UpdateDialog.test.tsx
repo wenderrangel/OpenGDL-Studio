@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { beforeEach, describe, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { UpdateDialog } from './UpdateDialog'
 import { useUpdateStore } from '../../state/updateStore'
 import {
@@ -9,6 +9,15 @@ import {
   isTauriDesktop,
   openReleasesPage,
 } from '../../api/updater'
+import { useUiPrefsStore } from '../../state/uiPrefsStore'
+
+beforeEach(() => {
+  useUiPrefsStore.setState({ locale: 'zh' })
+})
+
+afterEach(() => {
+  useUiPrefsStore.setState({ locale: 'pt-BR' })
+})
 
 vi.mock('../../api/updater', () => ({
   isTauriDesktop: vi.fn(() => true),

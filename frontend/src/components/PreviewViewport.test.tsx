@@ -1,9 +1,18 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import { describe, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import type { ReactNode } from 'react'
 import { PreviewViewport } from './PreviewViewport'
 import type { PreviewSourceControl } from './PreviewViewport'
 import type { PreviewPayload } from '../api/types'
+import { useUiPrefsStore } from '../state/uiPrefsStore'
+
+beforeEach(() => {
+  useUiPrefsStore.setState({ locale: 'zh' })
+})
+
+afterEach(() => {
+  useUiPrefsStore.setState({ locale: 'pt-BR' })
+})
 
 // jsdom 无 WebGL：把 r3f/drei 换成假实现，three 只打 PMREMGenerator（环境光贴图
 // 需要真实 gl 上下文）。其余 three 对象（BufferGeometry/ShaderMaterial 等）

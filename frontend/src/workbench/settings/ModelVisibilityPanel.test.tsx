@@ -1,8 +1,17 @@
-import { beforeEach, describe, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import type { LlmSettings } from '../../api/types'
 import { ModelVisibilityPanel } from './ModelVisibilityPanel'
 import { readStoredVisibilityKeys, useModelVisibilityStore } from '../../state/modelVisibility'
+import { useUiPrefsStore } from '../../state/uiPrefsStore'
+
+beforeEach(() => {
+  useUiPrefsStore.setState({ locale: 'zh' })
+})
+
+afterEach(() => {
+  useUiPrefsStore.setState({ locale: 'pt-BR' })
+})
 
 function makeGroups(): Pick<LlmSettings, 'model_groups'> {
   return {

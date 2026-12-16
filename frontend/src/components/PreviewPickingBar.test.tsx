@@ -1,9 +1,17 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
-import { describe, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import type { PreviewMesh } from '../api/types'
 import { useUiPrefsStore } from '../state/uiPrefsStore'
 import { PreviewPickingBar } from './PreviewPickingBar'
 import { makeSelection } from './previewPicking'
+
+beforeEach(() => {
+  useUiPrefsStore.setState({ locale: 'zh' })
+})
+
+afterEach(() => {
+  useUiPrefsStore.setState({ locale: 'pt-BR' })
+})
 
 function meshWithSource(): PreviewMesh {
   return {

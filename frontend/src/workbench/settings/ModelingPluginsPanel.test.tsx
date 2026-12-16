@@ -1,5 +1,6 @@
-import { beforeEach, describe, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { useUiPrefsStore } from '../../state/uiPrefsStore'
 
 const api = vi.hoisted(() => ({
   fetchModelingPlugins: vi.fn(),
@@ -15,6 +16,14 @@ const api = vi.hoisted(() => ({
 vi.mock('../../api/client', () => api)
 
 import { ModelingPluginsPanel } from './ModelingPluginsPanel'
+
+beforeEach(() => {
+  useUiPrefsStore.setState({ locale: 'zh' })
+})
+
+afterEach(() => {
+  useUiPrefsStore.setState({ locale: 'pt-BR' })
+})
 
 const plugin = {
   skill_id: 'chinese-timber-zuodou', name: '中国古建 / 坐斗', domain: '中国古建',

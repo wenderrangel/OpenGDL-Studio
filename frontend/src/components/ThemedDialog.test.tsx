@@ -1,7 +1,16 @@
 import { useState } from 'react'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { describe, expect, test } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import { useThemedDialog } from './ThemedDialog'
+import { useUiPrefsStore } from '../state/uiPrefsStore'
+
+beforeEach(() => {
+  useUiPrefsStore.setState({ locale: 'zh' })
+})
+
+afterEach(() => {
+  useUiPrefsStore.setState({ locale: 'pt-BR' })
+})
 
 /** 把 confirm/prompt 的 resolve 值写到 data-testid，便于断言。 */
 function Harness({ mode }: { mode: 'confirm' | 'prompt' }) {

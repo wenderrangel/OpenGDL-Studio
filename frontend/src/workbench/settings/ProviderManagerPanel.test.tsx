@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { beforeEach, describe, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { ProviderManagerPanel, type ProviderManagerPanelProps } from './ProviderManagerPanel'
 import type {
   LlmConnectionTestResult,
@@ -8,6 +8,15 @@ import type {
   LlmProviderTemplate,
   LlmProviderWriteResult,
 } from '../../api/types'
+import { useUiPrefsStore } from '../../state/uiPrefsStore'
+
+beforeEach(() => {
+  useUiPrefsStore.setState({ locale: 'zh' })
+})
+
+afterEach(() => {
+  useUiPrefsStore.setState({ locale: 'pt-BR' })
+})
 
 function makeProviderInfo(name: string, overrides: Partial<LlmProviderInfo> = {}): LlmProviderInfo {
   return {
