@@ -624,5 +624,4 @@ export const ptBR: Record<LocaleKey, string> = {
   'project.importContract.sourceFacts': 'Mostrar fatos de fonte importados',
   'project.importContract.adopt': 'Adotar fatos da fonte',
   'project.importContract.adopting': 'Adotando…',
-  'project.importContract.adopted': 'Adotado.',
 }
