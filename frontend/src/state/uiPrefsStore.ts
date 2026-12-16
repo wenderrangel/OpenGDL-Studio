@@ -16,7 +16,7 @@ interface UiPrefsState {
 export const useUiPrefsStore = create<UiPrefsState>()(
   persist(
     (set) => ({
-      locale: 'zh',
+      locale: 'pt-BR',
       setLocale: (locale) => set({ locale }),
     }),
     { name: 'openbrep-ui-prefs' },

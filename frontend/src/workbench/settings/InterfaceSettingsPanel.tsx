@@ -9,6 +9,7 @@ interface InterfaceSettingsPanelProps {
 // Language names are each language's own native name, not translated —
 // the "中文" option must read "中文" even while the UI is in English.
 const LANGUAGE_OPTIONS: Array<{ value: Locale; label: string }> = [
+  { value: 'pt-BR', label: 'Português (Brasil)' },
   { value: 'zh', label: '中文' },
   { value: 'en', label: 'English' },
 ]
