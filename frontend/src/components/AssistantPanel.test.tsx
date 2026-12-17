@@ -1,6 +1,15 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { describe, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { AssistantPanel } from './AssistantPanel'
+import { useUiPrefsStore } from '../state/uiPrefsStore'
+
+beforeEach(() => {
+  useUiPrefsStore.setState({ locale: 'zh' })
+})
+
+afterEach(() => {
+  useUiPrefsStore.setState({ locale: 'pt-BR' })
+})
 
 const baseProps = {
   messages: [] as Parameters<typeof AssistantPanel>[0]['messages'],
@@ -1094,7 +1103,7 @@ describe('AssistantPanel reference adoption lifecycle (S3 deferred cancel)', () 
     )
     await waitFor(() => expect(fetchSelected).toHaveBeenCalledTimes(1))
     fireEvent.click(screen.getByText(/参考图（1）/))
-    fireEvent.click(screen.getByText('✓ 已采用'))
+    fireEvent.click(await screen.findByText('✓ 已采用'))
 
     rerender(<AssistantPanel {...baseProps} messages={[REFERENCE_MESSAGE]} currentProjectPath="/ws/hsf/B" />)
     await waitFor(() => expect(fetchSelected).toHaveBeenCalledTimes(2))
