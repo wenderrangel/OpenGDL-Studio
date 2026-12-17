@@ -16,7 +16,7 @@
 
 | Fase | Escopo | Status |
 |---|---|---|
-| **Fase 1** | i18n pt-BR 100% (541 chaves) + layout VKTRS (left rail, right rail, center tabs, action bar) | ✅ Concluída |
+| **Fase 1** | i18n pt-BR 100% (563 chaves) + layout VKTRS (left rail, right rail, center tabs, action bar) | ✅ Concluída |
 | **Fase 2** | Validação real com Archicad 29 + Tapir, pipeline LLM real, testes de integração | 🚧 Em andamento |
 
 ⚠️ **Importante**: a Fase 1 foi validada com testes unitários (`vitest`, `tsc`) e backend mockado. A integração real com Archicad 29 + Tapir e com provedores LLM reais ainda será validada na Fase 2.
@@ -50,7 +50,7 @@ OpenGDL Studio é um fork do OpenBrep — um workbench de IA para Archicad e des
 
 ### i18n
 
-- `ptBR.ts` com **541 chaves**, paridade exata com `en.ts` e `zh.ts` (validada por `i18n.test.ts`)
+- `ptBR.ts` com **563 chaves**, paridade exata com `en.ts` e `zh.ts` (validada por `i18n.test.ts`)
 - Default `pt-BR` no `uiPrefsStore`
 - Seletor de idioma em `InterfaceSettingsPanel` com `Português (Brasil)` como primeiro item
 - Placeholders preservados (`{model}`, `{count}`, `{time}`, etc.) — nunca traduzidos
@@ -155,7 +155,7 @@ OpenGDL-Studio/
 │       │   ├── ComparePane.tsx
 │       │   └── ValidationLog.tsx
 │       ├── i18n/locales/
-│       │   ├── ptBR.ts       # 541 chaves
+│       │   ├── ptBR.ts       # 563 chaves
 │       │   ├── en.ts
 │       │   └── zh.ts
 │       └── test/setup.ts     # MemoryStorage para Node 25+

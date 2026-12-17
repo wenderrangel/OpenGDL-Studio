@@ -27,7 +27,7 @@ Implementar suporte completo a **pt-BR** como idioma padrão e reorganizar o lay
 
 ### Estratégia de Tradução em Lotes
 
-**547 chaves** (LocaleKey) → **5 lotes de ~110 chaves** cada, por domínio semântico:
+**563 chaves** (LocaleKey) → **5 lotes de ~110 chaves** cada, por domínio semântico:
 
 | Lote | Chaves (~N) | Domínio | Arquivos de Origem (zh.ts) |
 |------|-------------|---------|---------------------------|
@@ -305,7 +305,7 @@ setTapirAvailable: (available: boolean) => void
 
 | Commit | Escopo | Arquivos Principais | Critério de Aceite |
 |--------|--------|---------------------|-------------------|
-| **C1** | `ptBR.ts` + registro + tipo Locale | `frontend/src/i18n/locales/ptBR.ts` (novo), `uiPrefsStore.ts`, `i18n/index.ts` | `tsc --noEmit` passa; `ptBR` tem 547 chaves; `Record<LocaleKey, string>` compila |
+| **C1** | `ptBR.ts` + registro + tipo Locale | `frontend/src/i18n/locales/ptBR.ts` (novo), `uiPrefsStore.ts`, `i18n/index.ts` | `tsc --noEmit` passa; `ptBR` tem 563 chaves; `Record<LocaleKey, string>` compila |
 | **C2** | Default `pt-BR` + `interfaceSummary` + seletor | `uiPrefsStore.ts` (linha 19), `InterfaceSettingsPanel.tsx` | App carrega em pt-BR; seletor mostra 3 opções; `interfaceSummary('pt-BR') === 'Português (Brasil)'`; `localStorage` persiste |
 | **C3** | `i18n.test.ts` estendido + fixes testes quebrados | `i18n.test.ts`, `WorkbenchAppDraftSafety.test.tsx:15`, `InterfaceSettingsPanel.test.tsx`, `PreviewPickingBar.test.tsx`, `DistilledLessonsPanel.test.tsx` | `npx vitest run` — 100% passa; paridade zh/en/pt-BR verificada |
 | **C4** | Left Rail → `VKTRSLeftRail` (upload + prompt + model) | `WorkbenchLeftRail.tsx` (substituir conteúdo), `WorkbenchApp.tsx` (props), novos: `PromptInputArea.tsx`, `MultiImageUpload.tsx` | Left rail mostra: WorkspacePanel (colapsável) + PromptInputArea (imagens, textarea, ModelPill, botão); `data-testid="vktrs-left-rail"` |
