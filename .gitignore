@@ -69,3 +69,5 @@ src-tauri/binaries/
 .understand-anything/
 minimock-mimo-code/
 config.toml.bak*
+
+.kilo/
